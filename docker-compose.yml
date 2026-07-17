@@ -1,0 +1,11 @@
+services:
+  templates:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+    container_name: wedding-invitation-templates
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
