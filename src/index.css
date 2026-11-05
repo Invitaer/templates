@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme variables are injected by core/theme.js from `invitation.theme`.
+   Defaults keep the page usable before the payload arrives. */
+:root {
+  --bg-base: #f8f5f1;
+  --bg-card: #ffffff;
+  --accent: #c9a96e;
+  --ink: #1a1a1a;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -10,10 +19,12 @@
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-base);
+    color: var(--ink);
   }
 
   ::selection {
-    background-color: #c9a96e30;
+    background-color: color-mix(in srgb, var(--accent) 30%, transparent);
     color: #1a1a1a;
   }
 }
@@ -23,4 +34,50 @@
     writing-mode: vertical-rl;
     text-orientation: mixed;
   }
+
+  /* Theme colours (variables set from invitation.theme) */
+  .bg-base { background-color: var(--bg-base); }
+  .bg-card { background-color: var(--bg-card); }
+  .text-ink { color: var(--ink); }
+  .bg-accent { background-color: var(--accent); }
+  .text-accent { color: var(--accent); }
+  .border-accent { border-color: var(--accent); }
+  .shadow-accent { --tw-shadow-color: var(--accent); }
+
+  .bg-accent-5 { background-color: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .bg-accent-10 { background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .bg-accent-15 { background-color: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .bg-accent-20 { background-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .bg-accent-25 { background-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .bg-accent-30 { background-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .bg-accent-40 { background-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .bg-accent-50 { background-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .bg-accent-60 { background-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .bg-accent-70 { background-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .bg-accent-80 { background-color: color-mix(in srgb, var(--accent) 80%, transparent); }
+  .text-accent-5 { color: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .text-accent-10 { color: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .text-accent-15 { color: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .text-accent-20 { color: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .text-accent-25 { color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .text-accent-30 { color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .text-accent-40 { color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .text-accent-50 { color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .text-accent-60 { color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .text-accent-70 { color: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .text-accent-80 { color: color-mix(in srgb, var(--accent) 80%, transparent); }
+  .border-accent-5 { border-color: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .border-accent-10 { border-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .border-accent-15 { border-color: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .border-accent-20 { border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .border-accent-25 { border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .border-accent-30 { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .border-accent-40 { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .border-accent-50 { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .border-accent-60 { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .border-accent-70 { border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .border-accent-80 { border-color: color-mix(in srgb, var(--accent) 80%, transparent); }
+  .border-l-accent-30 { border-left-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .border-l-accent-70 { border-left-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .border-t-accent { border-top-color: var(--accent); }
 }

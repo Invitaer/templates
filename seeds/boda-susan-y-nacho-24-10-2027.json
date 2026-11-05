@@ -1,0 +1,428 @@
+{
+  "metadata": {
+    "slug": "boda-susan-y-nacho-24-10-2027",
+    "eventType": "wedding",
+    "language": "es"
+  },
+  "theme": {
+    "bgBase": "#f8f5f1",
+    "bgCard": "#ffffff",
+    "accent": "#c9a96e",
+    "text": "#1a1a1a"
+  },
+  "assets": {
+    "heroImage": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1600&auto=format&fit=crop",
+    "music": null
+  },
+  "settings": {
+    "whatsappNumber": "521234567890",
+    "mapsUrl": "https://maps.google.com",
+    "musicAutoplay": false
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "enabled": true,
+      "order": 1,
+      "data": {
+        "celebrantNames": "Susan & Nacho",
+        "eventType": "Boda",
+        "subtitle": "Nos Casamos",
+        "eventDate": "Domingo, 24 de Octubre 2027",
+        "sideLabel": "Octubre · 2027",
+        "backgroundImage": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1600&auto=format&fit=crop"
+      }
+    },
+    {
+      "type": "countdown",
+      "enabled": true,
+      "order": 2,
+      "data": {
+        "targetDate": "2027-10-24T00:00:00",
+        "labels": {
+          "days": "Días",
+          "hours": "Horas",
+          "minutes": "Minutos",
+          "seconds": "Segundos"
+        },
+        "finishedMessage": "¡Hoy es el gran día!"
+      }
+    },
+    {
+      "type": "story",
+      "enabled": true,
+      "order": 3,
+      "data": {
+        "title": "Nuestra Historia",
+        "headline": "Cada historia de amor es hermosa, pero la nuestra es nuestra favorita.",
+        "timelineItems": [
+          {
+            "year": "2019",
+            "title": "Nuestro Primer Encuentro",
+            "text": "Una conversación inesperada terminó cambiando nuestras vidas para siempre."
+          },
+          {
+            "year": "2022",
+            "title": "Aventuras Inolvidables",
+            "text": "Viajes, sueños y momentos especiales nos hicieron crecer juntos."
+          },
+          {
+            "year": "2025",
+            "title": "El Sí Más Importante",
+            "text": "Entre lágrimas y felicidad decidimos comenzar esta nueva etapa juntos."
+          }
+        ]
+      }
+    },
+    {
+      "type": "parents",
+      "enabled": true,
+      "order": 4,
+      "data": {
+        "title": "Con la bendición de nuestros padres",
+        "bride": {
+          "mother": "María Elena García",
+          "father": "Roberto García López"
+        },
+        "groom": {
+          "mother": "Carmen Sánchez Torres",
+          "father": "Miguel Ángel Torres Ruiz"
+        },
+        "message": "Con amor y gratitud celebramos este día junto a nuestras familias."
+      }
+    },
+    {
+      "type": "godparents",
+      "enabled": true,
+      "order": 5,
+      "data": {
+        "title": "Nuestros Padrinos",
+        "godparents": [
+          {
+            "category": "Ceremonia",
+            "names": "Luis & Patricia Méndez"
+          },
+          {
+            "category": "Recepción",
+            "names": "Carlos & Sofía Ramírez"
+          },
+          {
+            "category": "Ramo",
+            "names": "Ana López de Vega"
+          },
+          {
+            "category": "Música",
+            "names": "Fernando & Diana Castro"
+          },
+          {
+            "category": "Pastel",
+            "names": "Javier & Mónica Salinas"
+          },
+          {
+            "category": "Viaje de Novios",
+            "names": "Ricardo & Lorena Peña"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quote",
+      "enabled": true,
+      "order": 6,
+      "data": {
+        "quote": "El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.",
+        "author": "Antoine de Saint-Exupéry"
+      }
+    },
+    {
+      "type": "ceremony",
+      "enabled": true,
+      "order": 7,
+      "data": {
+        "place": "Templo San José de Analco",
+        "address": "Av. Analco 1234, Col. Analco, Guadalajara, Jalisco",
+        "time": "5:00 PM",
+        "date": "Domingo 24 de Octubre, 2027",
+        "mapsUrl": "https://maps.google.com",
+        "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop"
+      }
+    },
+    {
+      "type": "reception",
+      "enabled": true,
+      "order": 8,
+      "data": {
+        "venue": "Hacienda Los Laureles",
+        "address": "Carretera a Chapala km 5.5, Tlajomulco, Jalisco",
+        "time": "7:00 PM",
+        "date": "Domingo 24 de Octubre, 2027",
+        "parking": "Estacionamiento gratuito disponible",
+        "mapsUrl": "https://maps.google.com",
+        "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop"
+      }
+    },
+    {
+      "type": "party",
+      "enabled": true,
+      "order": 9,
+      "data": {
+        "title": "¡A Bailar Toda La Noche!",
+        "location": "Hacienda Los Laureles — Salón Principal",
+        "DJ": "DJ Marcos & The Band",
+        "startTime": "10:00 PM",
+        "endTime": "3:00 AM",
+        "note": "After party sorpresa para los más fiesteros"
+      }
+    },
+    {
+      "type": "timeline",
+      "enabled": true,
+      "order": 10,
+      "data": {
+        "title": "Agenda Del Gran Día",
+        "events": [
+          {
+            "hour": "4:30 PM",
+            "title": "Recepción de invitados",
+            "description": "Atrio del Templo San José"
+          },
+          {
+            "hour": "5:00 PM",
+            "title": "Ceremonia religiosa",
+            "description": "Templo San José de Analco"
+          },
+          {
+            "hour": "6:30 PM",
+            "title": "Cóctel de bienvenida",
+            "description": "Jardines de la Hacienda"
+          },
+          {
+            "hour": "8:00 PM",
+            "title": "Cena",
+            "description": "Salón Principal — Hacienda Los Laureles"
+          },
+          {
+            "hour": "10:00 PM",
+            "title": "Baile y fiesta",
+            "description": "DJ Marcos & The Band"
+          },
+          {
+            "hour": "2:00 AM",
+            "title": "Vals de despedida",
+            "description": "¡Hasta el amanecer!"
+          }
+        ]
+      }
+    },
+    {
+      "type": "dresscode",
+      "enabled": true,
+      "order": 11,
+      "data": {
+        "mode": "Formal Elegante",
+        "colors": [
+          {
+            "name": "Negro",
+            "hex": "#1c1c1c"
+          },
+          {
+            "name": "Azul marino",
+            "hex": "#1b2a4a"
+          },
+          {
+            "name": "Gris",
+            "hex": "#8a8a8a"
+          },
+          {
+            "name": "Champagne",
+            "hex": "#f0deb4"
+          },
+          {
+            "name": "Borgoña",
+            "hex": "#722f37"
+          }
+        ],
+        "restrictions": [
+          "Evitar color blanco e ivory",
+          "Sin mezclilla",
+          "Sin accesorios extravagantes"
+        ]
+      }
+    },
+    {
+      "type": "gallery",
+      "enabled": true,
+      "order": 12,
+      "data": {
+        "title": "Nuestros Momentos",
+        "layout": "grid",
+        "images": [
+          {
+            "src": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 1"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 2"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 3"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 4"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 5"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 6"
+          }
+        ]
+      }
+    },
+    {
+      "type": "video",
+      "enabled": true,
+      "order": 13,
+      "data": {
+        "title": "Nuestra Historia en Video",
+        "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+        "poster": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop"
+      }
+    },
+    {
+      "type": "accommodation",
+      "enabled": true,
+      "order": 14,
+      "data": {
+        "title": "Hospedaje Recomendado",
+        "hotels": [
+          {
+            "name": "Hotel Camino Real Guadalajara",
+            "stars": 5,
+            "distance": "10 min del venue",
+            "phone": "+52 33 1234 5678",
+            "address": "Av. Vallarta 5005, Guadalajara"
+          },
+          {
+            "name": "Hampton Inn & Suites",
+            "stars": 4,
+            "distance": "15 min del venue",
+            "phone": "+52 33 8765 4321",
+            "address": "Av. Américas 1600, Guadalajara"
+          },
+          {
+            "name": "Holiday Inn Express",
+            "stars": 3,
+            "distance": "12 min del venue",
+            "phone": "+52 33 3456 7890",
+            "address": "Periférico Sur 8510, Guadalajara"
+          }
+        ],
+        "discounts": []
+      }
+    },
+    {
+      "type": "transportation",
+      "enabled": true,
+      "order": 15,
+      "data": {
+        "shuttleInfo": {
+          "enabled": true,
+          "departure": "Hotel Camino Real → Templo — Salida: 4:30 PM",
+          "return": "Hacienda → Hotel Camino Real — 1:00 AM y 3:00 AM",
+          "note": "Cupo limitado. Regístralo al confirmar asistencia."
+        },
+        "parking": "Estacionamiento gratuito con valet parking en la Hacienda"
+      }
+    },
+    {
+      "type": "giftregistry",
+      "enabled": true,
+      "order": 16,
+      "data": {
+        "title": "Mesa de Regalos",
+        "message": "Tu presencia es nuestro mejor regalo. Si deseas obsequiarnos algo, pregúntanos por nuestras opciones.",
+        "stores": []
+      }
+    },
+    {
+      "type": "rsvp",
+      "enabled": true,
+      "order": 17,
+      "data": {
+        "enabled": true,
+        "deadline": "24 de Septiembre, 2027",
+        "maxGuests": 2,
+        "whatsappNumber": "521234567890",
+        "message": "Nos encantaría compartir este momento contigo. Por favor confirma tu asistencia."
+      }
+    },
+    {
+      "type": "faq",
+      "enabled": true,
+      "order": 18,
+      "data": {
+        "title": "Preguntas Frecuentes",
+        "questions": [
+          {
+            "q": "¿El evento es para niños?",
+            "a": "Por el tipo de celebración, el evento es exclusivamente para adultos. ¡Agradecemos tu comprensión!"
+          },
+          {
+            "q": "¿Habrá servicio de shuttle?",
+            "a": "Sí, contaremos con shuttle desde el Hotel Camino Real. El cupo es limitado, regístralo al confirmar asistencia."
+          },
+          {
+            "q": "¿Puedo tomar fotos durante la ceremonia?",
+            "a": "Pedimos una ceremonia sin celulares. Por favor apágalo durante la ceremonia. ¡Habrá fotógrafo profesional!"
+          },
+          {
+            "q": "¿Hay opciones de menú especiales?",
+            "a": "Contamos con opciones vegetarianas y sin gluten. Indícanos tu preferencia al confirmar asistencia."
+          },
+          {
+            "q": "¿Cuándo debo confirmar?",
+            "a": "Antes del 24 de Septiembre de 2027. Puedes hacerlo a través del formulario o por WhatsApp."
+          }
+        ]
+      }
+    },
+    {
+      "type": "socialwall",
+      "enabled": true,
+      "order": 19,
+      "data": {
+        "hashtag": "#SusanYNacho2027",
+        "message": "Comparte tus momentos con nosotros usando nuestro hashtag oficial",
+        "instagramHandle": "@susanynacho2027",
+        "instagramFeed": []
+      }
+    },
+    {
+      "type": "footer",
+      "enabled": true,
+      "order": 20,
+      "data": {
+        "hashtag": "#SusanYNacho2027",
+        "thankYouMessage": "Gracias por ser parte de nuestra historia",
+        "coupleNames": "Susan & Nacho",
+        "year": "2027",
+        "socialLinks": [
+          {
+            "platform": "Instagram",
+            "url": "#"
+          },
+          {
+            "platform": "WhatsApp",
+            "url": "https://wa.me/521234567890"
+          }
+        ]
+      }
+    }
+  ]
+}
