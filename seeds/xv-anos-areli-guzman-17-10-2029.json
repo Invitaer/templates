@@ -1,0 +1,495 @@
+{
+  "metadata": {
+    "slug": "xv-anos-areli-guzman-17-10-2029",
+    "eventType": "xv_birth",
+    "language": "es"
+  },
+  "theme": {
+    "bgBase": "#fdf8f9",
+    "bgCard": "#ffffff",
+    "accent": "#d4899a",
+    "text": "#1a1a1a"
+  },
+  "assets": {
+    "heroImage": "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1600&auto=format&fit=crop",
+    "music": null
+  },
+  "settings": {
+    "whatsappNumber": "521234567890",
+    "mapsUrl": "https://maps.google.com",
+    "musicAutoplay": false
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "enabled": true,
+      "order": 1,
+      "data": {
+        "celebrantNames": "Areli Guzman",
+        "eventType": "XV Años",
+        "subtitle": "Con alegría te invitamos a celebrar mis quince años",
+        "eventDate": "Miércoles, 17 de Octubre 2029",
+        "backgroundImage": "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1600&auto=format&fit=crop"
+      }
+    },
+    {
+      "type": "countdown",
+      "enabled": true,
+      "order": 2,
+      "data": {
+        "targetDate": "2029-10-17T00:00:00",
+        "labels": {
+          "days": "Días",
+          "hours": "Horas",
+          "minutes": "Minutos",
+          "seconds": "Segundos"
+        },
+        "finishedMessage": "¡Hoy es mi gran día!"
+      }
+    },
+    {
+      "type": "story",
+      "enabled": true,
+      "order": 3,
+      "data": {
+        "title": "Mi Historia",
+        "headline": "Quince años de sueños, amor y momentos únicos.",
+        "intro": "Quince años de sonrisas, sueños y momentos que han construido quien soy hoy.",
+        "timelineItems": [
+          {
+            "year": "2014",
+            "title": "Mis Primeros Pasos",
+            "text": "Con curiosidad y alegría comencé a descubrir el mundo que me rodeaba."
+          },
+          {
+            "year": "2019",
+            "title": "Una Niña Soñadora",
+            "text": "La danza, la música y los libros se convirtieron en mis grandes pasiones."
+          },
+          {
+            "year": "2023",
+            "title": "Creciendo Fuerte",
+            "text": "Aprendí que los obstáculos son escalones disfrazados hacia los sueños."
+          },
+          {
+            "year": "2029",
+            "title": "Quince Años de Magia",
+            "text": "Hoy celebro quién soy y todo lo que está por venir en esta nueva etapa."
+          }
+        ]
+      }
+    },
+    {
+      "type": "parents",
+      "enabled": true,
+      "order": 4,
+      "data": {
+        "title": "Con el amor de mis padres",
+        "mother": {
+          "name": "Madre de Areli",
+          "message": "Mi amor eterno, mi princesa para siempre."
+        },
+        "father": {
+          "name": "Padre de Areli",
+          "message": "Mi orgullo, mi inspiración, mi corazón."
+        },
+        "message": "Con inmensa gratitud y amor, celebramos juntos este día tan especial."
+      }
+    },
+    {
+      "type": "godparents",
+      "enabled": true,
+      "order": 5,
+      "data": {
+        "title": "Mis Padrinos",
+        "godparents": [
+          {
+            "category": "Misa",
+            "names": "Roberto & Lucía Pérez"
+          },
+          {
+            "category": "Vestido",
+            "names": "Andrés & Carmen González"
+          },
+          {
+            "category": "Corona",
+            "names": "Tía Martha López"
+          },
+          {
+            "category": "Vals",
+            "names": "Eduardo & Patricia Sánchez"
+          },
+          {
+            "category": "Pastel",
+            "names": "Fernando & Diana Castro"
+          },
+          {
+            "category": "Recuerdo",
+            "names": "Héctor & Silvia Medina"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quote",
+      "enabled": true,
+      "order": 6,
+      "data": {
+        "quote": "La vida es un regalo y los quince años son el lazo que lo envuelve con toda la magia del mundo.",
+        "author": "Anónimo"
+      }
+    },
+    {
+      "type": "ceremony",
+      "enabled": true,
+      "order": 7,
+      "data": {
+        "label": "Misa de XV Años",
+        "place": "Parroquia de Nuestra Señora de Guadalupe",
+        "address": "Av. Insurgentes Sur 4523, Col. Tlalpan, Ciudad de México",
+        "time": "5:00 PM",
+        "date": "Miércoles 17 de Octubre, 2029",
+        "mapsUrl": "https://maps.google.com",
+        "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop",
+        "note": "Te pedimos llegar con 15 minutos de anticipación."
+      }
+    },
+    {
+      "type": "reception",
+      "enabled": true,
+      "order": 8,
+      "data": {
+        "label": "Recepción & Festejo",
+        "venue": "Salón Real de México",
+        "address": "Blvd. Insurgentes 3000, Col. Jardines del Pedregal, CDMX",
+        "time": "7:00 PM",
+        "date": "Miércoles 17 de Octubre, 2029",
+        "parking": "Estacionamiento gratuito con valet parking",
+        "mapsUrl": "https://maps.google.com",
+        "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop"
+      }
+    },
+    {
+      "type": "court",
+      "enabled": true,
+      "order": 9,
+      "data": {
+        "title": "Mi Corte de Honor",
+        "damas": [
+          {
+            "name": "Valentina Gómez",
+            "role": "Dama"
+          },
+          {
+            "name": "Daniela Reyes",
+            "role": "Dama"
+          },
+          {
+            "name": "Isabella Cruz",
+            "role": "Dama"
+          },
+          {
+            "name": "Camila Torres",
+            "role": "Dama"
+          },
+          {
+            "name": "Luciana Vega",
+            "role": "Dama"
+          }
+        ],
+        "chambelanes": [
+          {
+            "name": "Santiago Pérez",
+            "role": "Chambelán"
+          },
+          {
+            "name": "Mateo Herrera",
+            "role": "Chambelán"
+          },
+          {
+            "name": "Sebastián López",
+            "role": "Chambelán"
+          },
+          {
+            "name": "Nicolás Vargas",
+            "role": "Chambelán"
+          },
+          {
+            "name": "Andrés Castillo",
+            "role": "Chambelán"
+          }
+        ],
+        "waltzSong": "Perfect — Ed Sheeran"
+      }
+    },
+    {
+      "type": "timeline",
+      "enabled": true,
+      "order": 10,
+      "data": {
+        "title": "Agenda del Gran Día",
+        "events": [
+          {
+            "hour": "4:30 PM",
+            "title": "Recepción de invitados",
+            "description": "Atrio de la Parroquia"
+          },
+          {
+            "hour": "5:00 PM",
+            "title": "Misa de XV Años",
+            "description": "Parroquia de Nuestra Señora de Guadalupe"
+          },
+          {
+            "hour": "6:30 PM",
+            "title": "Sesión de fotos",
+            "description": "Jardines exteriores"
+          },
+          {
+            "hour": "7:00 PM",
+            "title": "Cóctel de bienvenida",
+            "description": "Salón Real de México — Jardín"
+          },
+          {
+            "hour": "8:00 PM",
+            "title": "Entrada de la festejada",
+            "description": "¡El momento más esperado!"
+          },
+          {
+            "hour": "8:30 PM",
+            "title": "Vals de Honor",
+            "description": "Con mi corte de chambelanes"
+          },
+          {
+            "hour": "9:00 PM",
+            "title": "Brindis & Cena",
+            "description": "Salón Principal"
+          },
+          {
+            "hour": "10:30 PM",
+            "title": "Fiesta & Baile",
+            "description": "DJ & Banda en vivo"
+          },
+          {
+            "hour": "1:00 AM",
+            "title": "Última canción",
+            "description": "¡Hasta que la música nos separe!"
+          }
+        ]
+      }
+    },
+    {
+      "type": "dresscode",
+      "enabled": true,
+      "order": 11,
+      "data": {
+        "mode": "Formal Elegante",
+        "colors": [
+          {
+            "name": "Rosa palo",
+            "hex": "#f2c4ce"
+          },
+          {
+            "name": "Piel",
+            "hex": "#e8c5a0"
+          },
+          {
+            "name": "Blanco perla",
+            "hex": "#f5f0eb"
+          },
+          {
+            "name": "Lila",
+            "hex": "#c8a8d8"
+          },
+          {
+            "name": "Champagne",
+            "hex": "#f0deb4"
+          },
+          {
+            "name": "Plata",
+            "hex": "#c0c0c0"
+          }
+        ],
+        "restrictions": [
+          "Evitar el color fucsia (reservado para la festejada)",
+          "Sin mezclilla ni ropa casual",
+          "Tacones altos no recomendados (pasto)"
+        ]
+      }
+    },
+    {
+      "type": "gallery",
+      "enabled": true,
+      "order": 12,
+      "data": {
+        "title": "Mis Mejores Momentos",
+        "layout": "grid",
+        "images": [
+          {
+            "src": "https://images.unsplash.com/photo-1533294455009-a77b7557d2d1?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 1"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 2"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 3"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1519671282429-b44b4285c89e?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 4"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 5"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1506863530036-1efeddceb993?q=80&w=1200&auto=format&fit=crop",
+            "alt": "Momento 6"
+          }
+        ]
+      }
+    },
+    {
+      "type": "video",
+      "enabled": true,
+      "order": 13,
+      "data": {
+        "title": "Mi Historia en Video",
+        "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+        "poster": "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop"
+      }
+    },
+    {
+      "type": "accommodation",
+      "enabled": true,
+      "order": 14,
+      "data": {
+        "title": "Hospedaje Recomendado",
+        "hotels": [
+          {
+            "name": "Camino Real Pedregal",
+            "stars": 5,
+            "distance": "8 min del salón",
+            "phone": "+52 55 5424 6900",
+            "address": "Periférico Sur 4580, CDMX"
+          },
+          {
+            "name": "Hilton Garden Inn",
+            "stars": 4,
+            "distance": "12 min del salón",
+            "phone": "+52 55 5004 9000",
+            "address": "Blvd. Insurgentes 3000, CDMX"
+          },
+          {
+            "name": "City Express Plus",
+            "stars": 3,
+            "distance": "10 min del salón",
+            "phone": "+52 55 6100 0000",
+            "address": "Insurgentes Sur 3579, CDMX"
+          }
+        ],
+        "discounts": []
+      }
+    },
+    {
+      "type": "transportation",
+      "enabled": true,
+      "order": 15,
+      "data": {
+        "shuttleInfo": {
+          "enabled": true,
+          "departure": "Camino Real → Parroquia — Salida: 4:30 PM",
+          "return": "Salón → Camino Real — 1:00 AM y 2:00 AM",
+          "note": "Cupo limitado. Regístralo al confirmar asistencia."
+        },
+        "parking": "Valet parking gratuito en el Salón Real"
+      }
+    },
+    {
+      "type": "giftregistry",
+      "enabled": true,
+      "order": 16,
+      "data": {
+        "title": "Mesa de Regalos",
+        "message": "Tu cariño y presencia son el mejor regalo. Si deseas obsequiarme algo, pregúntanos por mis opciones.",
+        "stores": []
+      }
+    },
+    {
+      "type": "rsvp",
+      "enabled": true,
+      "order": 17,
+      "data": {
+        "enabled": true,
+        "deadline": "17 de Septiembre, 2029",
+        "maxGuests": 2,
+        "whatsappNumber": "521234567890",
+        "message": "Me encantaría que formaras parte de este momento tan especial. Por favor confirma tu asistencia."
+      }
+    },
+    {
+      "type": "faq",
+      "enabled": true,
+      "order": 18,
+      "data": {
+        "title": "Preguntas Frecuentes",
+        "questions": [
+          {
+            "q": "¿El festejo es para niños?",
+            "a": "La fiesta es para adultos. Los niños son bienvenidos en la misa, pero la recepción y el baile son exclusivamente para invitados mayores de 15 años."
+          },
+          {
+            "q": "¿Habrá servicio de shuttle?",
+            "a": "Sí, desde el Hotel Camino Real. Cupo limitado — regístralo al confirmar asistencia."
+          },
+          {
+            "q": "¿Qué color debo evitar?",
+            "a": "Por favor evita el color fucsia o rosa mexicano intenso, ya que está reservado para la festejada."
+          },
+          {
+            "q": "¿Hay opciones de menú especiales?",
+            "a": "Contamos con opciones vegetarianas, veganas y sin gluten. Indícanos tu preferencia al confirmar."
+          },
+          {
+            "q": "¿Cuándo debo confirmar?",
+            "a": "Antes del 17 de Septiembre de 2029 por WhatsApp o a través del formulario de confirmación."
+          }
+        ]
+      }
+    },
+    {
+      "type": "socialwall",
+      "enabled": true,
+      "order": 19,
+      "data": {
+        "hashtag": "#AreliXV2029",
+        "message": "Comparte tus momentos con el hashtag oficial y serás parte de mi álbum de recuerdos",
+        "instagramHandle": "@areliXV2029",
+        "instagramFeed": []
+      }
+    },
+    {
+      "type": "footer",
+      "enabled": true,
+      "order": 20,
+      "data": {
+        "hashtag": "#AreliXV2029",
+        "thankYouMessage": "Gracias por celebrar conmigo este momento tan especial",
+        "coupleNames": "Areli Guzman",
+        "year": "2029",
+        "socialLinks": [
+          {
+            "platform": "Instagram",
+            "url": "#"
+          },
+          {
+            "platform": "WhatsApp",
+            "url": "https://wa.me/521234567890"
+          }
+        ]
+      }
+    }
+  ]
+}

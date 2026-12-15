@@ -5,7 +5,12 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: true,
-    port: 3030,
+    port: 8095,
+    strictPort: true,
+  },
+  preview: {
+    host: true,
+    port: 8095,
     strictPort: true,
   },
 });
