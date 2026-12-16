@@ -1,46 +1,47 @@
-// Decorative pieces of the rustic design: eucalyptus, the dried bouquet, the
-// twine bow, dotted rules and the date seal. Leaf, twine and wood tones are
-// fixed (they are the design's identity); text still comes from --ink.
+import eucalyptusUrl from './assets/eucalyptus.webp';
+import gumnutsUrl from './assets/eucalyptus-gumnuts.webp';
+import twineUrl from './assets/twine.webp';
 
-const LEAF = '#5c785f';
-const LEAF_LIGHT = '#a8bca2';
-const VEIN = '#eadfcb';
+// Decorative pieces of the rustic design: eucalyptus, the dried bouquet, the
+// twine bow, dotted rules and the date seal. The eucalyptus and the twine are
+// real photographs (see assets/CREDITS.md); text still comes from --ink.
+
 const STEM = '#6b5a40';
-const TWINE = '#a88555';
-const TWINE_LIGHT = '#dcc291';
+const TWINE = '#8c6a3f';
+
+// The eucalyptus photo is 800x924 with its stem at 59% of the width, top edge.
+const BRANCH_W = 222;
+const BRANCH_H = 257;
+const STEM_X = 0.59 * BRANCH_W;
 
 // Shared SVG symbols, rendered once per page by the design root so every
-// branch reuses the same leaf. Ids are prefixed to stay unique on the page.
+// corner reuses the same image. Ids are prefixed to stay unique on the page.
+// (Hidden by size, not `display: none`, which would disable the pattern.)
 export function EucalyptusDefs() {
   return (
     <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
       <defs>
-        <g id="rr-leaf">
-          <path d="M0 0C12-15 38-17 54 0C38 17 12 15 0 0Z" fill={LEAF} fillOpacity="0.88" />
-          <path d="M8-1C18-10 34-11 46-2C32 3 18 3 8-1Z" fill={LEAF_LIGHT} fillOpacity="0.55" />
-          <path d="M3 0H50" stroke={VEIN} strokeOpacity="0.45" strokeWidth="0.8" />
-        </g>
+        {/* The photographed branch, hung from (10,195) and reaching up-right
+            towards (190,12), the diagonal every corner is laid out on. */}
         <g id="rr-branch">
-          <path d="M10 195C60 150 120 90 190 12" stroke={STEM} strokeWidth="1.3" fill="none" />
-          {[
-            [30, 176, -140, 0.8],
-            [40, 168, 20, 0.75],
-            [64, 143, -150, 1],
-            [78, 128, 10, 0.95],
-            [104, 100, -135, 0.9],
-            [118, 86, 15, 0.85],
-            [142, 60, -125, 0.75],
-            [156, 46, 5, 0.7],
-            [186, 15, -45, 0.55],
-          ].map(([x, y, r, s]) => (
-            <use key={`${x}-${y}`} href="#rr-leaf" transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} />
-          ))}
+          <image
+            href={eucalyptusUrl}
+            x={-STEM_X}
+            y="0"
+            width={BRANCH_W}
+            height={BRANCH_H}
+            transform="translate(10 195) rotate(-135)"
+          />
         </g>
         {/* Two branches growing from the top-left corner: one along the top edge, one down the side. */}
         <g id="rr-corner">
-          <use href="#rr-branch" transform="translate(-15 -200) rotate(60 10 195)" />
-          <use href="#rr-branch" transform="translate(-15 -200) rotate(122 10 195) scale(0.85)" />
+          <use href="#rr-branch" transform="translate(-15 -200) rotate(52 10 195) scale(0.8)" />
+          <use href="#rr-branch" transform="translate(-15 -200) rotate(128 10 195) scale(0.68)" />
         </g>
+        {/* Real jute: the cord photo as a stroke texture for the bow. */}
+        <pattern id="rr-twine" patternUnits="userSpaceOnUse" width="56" height="3.2">
+          <image href={twineUrl} width="56" height="3.2" preserveAspectRatio="none" />
+        </pattern>
       </defs>
     </svg>
   );
@@ -86,13 +87,12 @@ export function EucalyptusBranch({ className = '', style }) {
   );
 }
 
-// Tiny two-leaf sprig on a stem: the separator between list items.
+// Tiny sprig of eucalyptus gumnuts on a stem: the separator between list items.
 export function Sprig({ className = '' }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 70 24" className={`overflow-visible ${className}`}>
       <path d="M6 12H64" stroke={STEM} strokeWidth="1" />
-      <use href="#rr-leaf" transform="translate(35 12) rotate(-150) scale(0.42)" />
-      <use href="#rr-leaf" transform="translate(35 12) rotate(-30) scale(0.42)" />
+      <image href={gumnutsUrl} x="23" y="-2" width="24" height="20" />
     </svg>
   );
 }
@@ -156,21 +156,25 @@ export function TwineAndBouquet({ className = '' }) {
               <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
             ))}
           </g>
-          <use href="#rr-leaf" transform="translate(54 120) rotate(-120) scale(0.45)" />
-          <use href="#rr-leaf" transform="translate(56 132) rotate(-40) scale(0.42)" />
+          <image href={eucalyptusUrl} x="-6" y="0" width="52" height="60" transform="translate(56 112) rotate(-160)" />
         </g>
       </g>
       <g className="rr-band">
-        <path d="M0 100 H280" stroke={TWINE} strokeWidth="3.6" />
-        <path d="M0 100 H280" stroke={TWINE_LIGHT} strokeWidth="1.3" strokeDasharray="2 3" />
+        <image href={twineUrl} x="0" y="96" width="280" height="8" preserveAspectRatio="none" />
       </g>
       <g className="rr-knot">
-        <g transform="translate(173 100)" stroke={TWINE} strokeWidth="3">
-          <path d="M0 0C-25-20-45-12-30 2C-22 10-8 6 0 0Z" />
-          <path d="M0 0C25-20 45-12 30 2C22 10 8 6 0 0Z" />
-          <path d="M0 0C-10 20-18 38-24 50" />
-          <path d="M0 0C10 22 16 38 26 48" />
-          <circle r="4" fill={TWINE} />
+        <g transform="translate(173 100)">
+          {/* Dark under-stroke for definition, then the jute texture on top. */}
+          {[TWINE, 'url(#rr-twine)'].map((stroke, i) => (
+            <g key={stroke} stroke={stroke} strokeWidth={i ? 3 : 3.6}>
+              <path d="M0 0C-25-20-45-12-30 2C-22 10-8 6 0 0Z" />
+              <path d="M0 0C25-20 45-12 30 2C22 10 8 6 0 0Z" />
+              <path d="M0 0C-10 20-18 38-24 50" />
+              <path d="M0 0C10 22 16 38 26 48" />
+            </g>
+          ))}
+          <circle r="4.5" fill={TWINE} />
+          <circle r="3.6" fill="url(#rr-twine)" />
         </g>
       </g>
     </svg>
