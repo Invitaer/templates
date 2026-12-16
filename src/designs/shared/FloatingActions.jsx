@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Music toggle, maps shortcut, WhatsApp and scroll-to-top. Reads
-// `settings` and `assets` from the invitation payload.
-export default function FloatingActions({ settings = {}, assets = {} }) {
+// `settings` and `assets` from the invitation payload. A design can leave the
+// WhatsApp button out with `whatsapp={false}`.
+export default function FloatingActions({ settings = {}, assets = {}, whatsapp = true }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const audioRef = useRef(null);
@@ -48,7 +49,7 @@ export default function FloatingActions({ settings = {}, assets = {} }) {
             📍
           </a>
         )}
-        {settings.whatsappNumber && (
+        {whatsapp && settings.whatsappNumber && (
           <a
             href={`https://wa.me/${settings.whatsappNumber}`}
             target="_blank"

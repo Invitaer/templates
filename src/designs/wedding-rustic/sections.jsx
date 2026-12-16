@@ -1,86 +1,90 @@
 import { asArray } from '../../core/text.js';
 import { useCountdown } from '../../core/useCountdown.js';
-import GuestGreeting from '../shared/GuestGreeting.jsx';
-import { CornerGreenery, KraftTag, LeafSprig, RusticHeading, TwineDivider } from './ornaments.jsx';
+import { DateSeal, DottedRule, EucalyptusBranch, EucalyptusCorner, RusticHeading, Sprig } from './ornaments.jsx';
 
 // Rustic versions of the wedding sections. Each one reads exactly the same
 // `data` keys as the classic wedding design, so content edited in the
 // dashboard renders in either design without changes.
+//
+// Layout: the hero is a kraft envelope on a wooden table; every other section
+// is a slice of one long kraft sheet (`rustic-sheet`), separated by dotted
+// rules, with eucalyptus in alternating corners. The footer sits on the table.
 
-function RusticMapsLink({ href }) {
+function MapsLink({ href }) {
   if (!href) return null;
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="rustic-wood inline-flex items-center gap-2 rounded px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-[#f6ecd9] shadow-md hover:brightness-110 transition-all duration-300"
+      className="rustic-caps self-start inline-flex items-center min-h-[44px] underline underline-offset-[6px] decoration-1 hover:opacity-70 transition-opacity"
     >
-      Ver Ubicación
+      Ver ubicación
     </a>
   );
 }
 
-export function HeroSection({ data, guest, assets }) {
-  const background = data.backgroundImage || assets?.heroImage;
+function Sheet({ className = '', children }) {
+  return <section className={`rustic-sheet px-7 md:px-16 ${className}`}>{children}</section>;
+}
+
+// "Ana & Tomás" / "Ana y Tomás" -> ['Ana', 'Tomás']; anything else stays whole.
+export function splitNames(names) {
+  const parts = (names || '')
+    .split(/\s+(?:&|y)\s+/i)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.length === 2 ? parts : null;
+}
+
+// The names sheet, framed by eucalyptus. The hero renders it in the page and
+// EnvelopeIntro renders the same sheet as the card inside the envelope, so the
+// card that zooms out of the envelope is exactly the sheet it lands on.
+// `animated={false}` drops the scroll-driven motion for that copy.
+export function NamesSheet({ data, animated = true, as: Tag = 'section', className = '', ...props }) {
+  const names = splitNames(data.celebrantNames);
+  const reveal = animated ? 'rr-reveal ' : '';
   return (
-    <section className="rustic-wood rustic-planks relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden">
-      {background && (
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60"
-          style={{ backgroundImage: `url('${background}')` }}
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#2a1a0e]/30 via-[#2a1a0e]/45 to-[#2a1a0e]/85" />
-
-      <CornerGreenery className="absolute top-0 left-0 w-40 md:w-56 opacity-90" />
-      <CornerGreenery className="absolute top-0 right-0 w-40 md:w-56 opacity-90" flip />
-
-      <div className="relative z-10 w-full max-w-2xl animate-fade-up">
-        <div className="rustic-card px-8 py-14 md:px-14 md:py-16 text-center text-[#3d2c1c]">
-          <LeafSprig className="absolute -top-8 left-1/2 -translate-x-1/2 w-36 h-20" />
-          <div className="[&_p:not(.text-accent)]:!text-[#6b5236]">
-            <GuestGreeting guest={guest} />
-          </div>
-          {data.subtitle && (
-            <p className="rustic-hand text-2xl md:text-3xl tracking-[0.25em] text-[#7a5c3c] mb-4">{data.subtitle}</p>
-          )}
-          <h1 className="rustic-script text-6xl sm:text-7xl md:text-8xl leading-[1.1] text-[#3d2c1c] my-4">
-            {data.celebrantNames}
-          </h1>
-          <TwineDivider className="!my-6" />
-          <p className="font-serif text-lg md:text-xl tracking-[0.12em] text-[#5b4430] mb-10">{data.eventDate}</p>
-          <a
-            href="#countdown"
-            className="rustic-wood inline-flex items-center gap-3 rounded px-9 py-4 text-[11px] uppercase tracking-[0.3em] text-[#f6ecd9] shadow-lg hover:brightness-110 transition-all duration-300"
-          >
-            Abrir Invitación
-          </a>
-        </div>
-      </div>
-
-      {data.sideLabel && (
-        <div className="hidden lg:flex absolute right-8 bottom-1/3 flex-col items-center gap-3">
-          <p className="writing-vertical rustic-hand text-lg tracking-[0.3em] text-[#e9dcc4]/60">{data.sideLabel}</p>
-          <div className="w-px h-12 bg-[#e9dcc4]/30" />
-        </div>
-      )}
-    </section>
+    <Tag
+      {...props}
+      className={`rustic-sheet px-14 pt-28 pb-24 md:pt-36 md:pb-32 text-center flex flex-col items-center justify-center gap-2 ${className}`}
+    >
+      <EucalyptusCorner
+        corner="top-left"
+        animated={animated}
+        className="top-0 left-0 w-[230px] h-[230px] md:w-[300px] md:h-[300px]"
+      />
+      <EucalyptusCorner
+        corner="bottom-right"
+        animated={animated}
+        className="bottom-0 right-0 w-[170px] h-[170px] md:w-[260px] md:h-[260px]"
+      />
+      {data.subtitle && <p className={`${reveal}rustic-caps`}>{data.subtitle}</p>}
+      <h1 className={`${reveal}rustic-script text-[66px] md:text-8xl leading-[1.05] mt-2`}>
+        {names ? (
+          <>
+            {names[0]}
+            <span className="block font-serif text-[26px] md:text-3xl leading-none my-1">&amp;</span>
+            {names[1]}
+          </>
+        ) : (
+          data.celebrantNames
+        )}
+      </h1>
+      {data.eventDate && <p className={`${reveal}rustic-caps mt-3 max-w-[16rem]`}>{data.eventDate}</p>}
+    </Tag>
   );
+}
+
+// The envelope that opens the page lives in EnvelopeIntro (rendered by the
+// design root); the hero section itself is the first slice of the sheet.
+export function HeroSection({ data }) {
+  return <NamesSheet id="rustic-names" data={data} className="mt-10" />;
 }
 
 export function CountdownSection({ data }) {
   const t = useCountdown(data.targetDate);
   const labels = data.labels || {};
-
-  if (t.finished) {
-    return (
-      <section id="countdown" className="py-24 px-6 bg-card text-center">
-        <h2 className="rustic-script text-5xl text-accent">{data.finishedMessage}</h2>
-      </section>
-    );
-  }
-
   const entries = [
     [t.days, labels.days],
     [t.hours, labels.hours],
@@ -89,149 +93,127 @@ export function CountdownSection({ data }) {
   ];
 
   return (
-    <section id="countdown" className="py-24 px-6 bg-card">
-      <div className="max-w-4xl mx-auto">
-        <RusticHeading label="Falta muy poco" title="Cuenta Regresiva" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+    <Sheet className="pb-16 text-center flex flex-col items-center gap-6">
+      <span id="countdown" />
+      <DottedRule />
+      <DateSeal date={data.targetDate} />
+      {t.finished ? (
+        <p className="rr-reveal rustic-script text-5xl">{data.finishedMessage}</p>
+      ) : (
+        <div className="rr-reveal grid grid-cols-4 self-stretch max-w-md mx-auto w-full">
           {entries.map(([value, label], i) => (
-            <div key={i} className="rustic-wood rounded-md px-4 py-8 text-center shadow-lg">
-              <div className="text-5xl md:text-6xl font-serif text-[#f6ecd9] tabular-nums mb-2">
-                {String(value).padStart(2, '0')}
-              </div>
-              <div className="rustic-hand text-xl tracking-[0.2em] text-[#e2cfae]">{label}</div>
+            <div key={i} className="flex flex-col">
+              <span className="text-4xl leading-tight tabular-nums">{String(value).padStart(2, '0')}</span>
+              <span className="rustic-caps !text-[10px] !tracking-[0.1em] sm:!text-[11px] sm:!tracking-[0.22em]">
+                {label}
+              </span>
             </div>
           ))}
         </div>
-      </div>
-    </section>
+      )}
+    </Sheet>
   );
 }
 
 export function StorySection({ data }) {
-  const items = asArray(data.timelineItems);
   return (
-    <section className="py-24 px-6 bg-base">
-      <div className="max-w-4xl mx-auto">
-        <RusticHeading label={data.title} title={data.headline} />
-        <div className="relative">
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px border-l-2 border-dashed border-[#a8875e]/60" />
-          <div className="space-y-12">
-            {items.map((item, i) => (
-              <div
-                key={i}
-                className={`relative pl-12 md:pl-0 md:w-1/2 ${i % 2 ? 'md:ml-auto md:pl-12' : 'md:pr-12 md:text-right'}`}
-              >
-                <span
-                  className={`absolute top-3 left-[9px] md:left-auto w-4 h-4 rounded-full bg-[#6f7f52] ring-4 ring-[#e7d6b8] ${
-                    i % 2 ? 'md:-left-2' : 'md:-right-2'
-                  }`}
-                />
-                <div className="rustic-card p-8">
-                  <KraftTag>{item.year}</KraftTag>
-                  <h3 className="text-2xl font-serif mt-4 mb-2 text-ink">{item.title}</h3>
-                  <p className="text-[#5b4a38] leading-8">{item.text}</p>
-                </div>
-              </div>
-            ))}
+    <Sheet className="pb-16 text-center flex flex-col items-center">
+      <EucalyptusBranch
+        className="-top-2.5 -right-10 w-[110px] h-[110px]"
+        style={{ transform: 'scaleX(-1) rotate(-30deg)' }}
+      />
+      <DottedRule className="mb-12" />
+      <RusticHeading label={data.title} title={data.headline} />
+      <div className="flex flex-col items-center gap-6">
+        {asArray(data.timelineItems).map((item, i) => (
+          <div key={i} className="rr-reveal flex flex-col items-center gap-0.5 max-w-sm">
+            <p className="rustic-caps !text-xs">{item.year}</p>
+            <h3 className="rustic-script text-[38px] leading-tight">{item.title}</h3>
+            <p>{item.text}</p>
+            <Sprig className="w-[70px] h-6 mt-3" />
           </div>
-        </div>
+        ))}
       </div>
-    </section>
+    </Sheet>
   );
 }
 
 export function ParentsSection({ data }) {
   const families = [
-    { label: 'Novia', family: data.bride },
-    { label: 'Novio', family: data.groom },
+    { label: 'Familia de la novia', family: data.bride },
+    { label: 'Familia del novio', family: data.groom },
   ];
   return (
-    <section className="py-24 px-6 bg-card">
-      <div className="max-w-4xl mx-auto text-center">
-        <RusticHeading label="Familias" title={data.title} />
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {families.map(({ label, family }, i) => (
-            <div key={label} className="rustic-card p-10 overflow-hidden">
-              <CornerGreenery className="absolute top-0 right-0 w-20" flip={i === 0} />
-              <KraftTag>{label}</KraftTag>
-              <div className="mt-8 space-y-6">
-                {[
-                  ['Madre', family?.mother],
-                  ['Padre', family?.father],
-                ].map(([role, name]) => (
-                  <div key={role}>
-                    <p className="rustic-hand text-xl tracking-[0.2em] text-accent">{role}</p>
-                    <p className="text-xl font-serif text-ink">{name}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-        {data.message && (
-          <p className="text-[#5b4a38] leading-9 italic text-lg font-serif max-w-2xl mx-auto">"{data.message}"</p>
-        )}
+    <Sheet className="pb-16 text-center flex flex-col items-center">
+      <DottedRule className="mb-12" />
+      <RusticHeading label="Con la bendición de" title={data.title} />
+      <div className="grid md:grid-cols-2 gap-10 w-full">
+        {families.map(({ label, family }) => (
+          <div key={label} className="rr-reveal flex flex-col items-center gap-1">
+            <p className="rustic-caps !text-xs mb-2">{label}</p>
+            {[family?.mother, family?.father].filter(Boolean).map((name) => (
+              <p key={name} className="text-2xl">
+                {name}
+              </p>
+            ))}
+          </div>
+        ))}
       </div>
-    </section>
+      {data.message && <p className="rr-reveal italic text-xl max-w-xl mt-10">"{data.message}"</p>}
+    </Sheet>
   );
 }
 
 export function GodparentsSection({ data }) {
   return (
-    <section className="py-24 px-6 bg-base">
-      <div className="max-w-5xl mx-auto text-center">
-        <RusticHeading label="Padrinos" title={data.title} />
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {asArray(data.godparents).map((gp, i) => (
-            <div key={i} className="rustic-card p-8 hover:-translate-y-0.5 transition-transform duration-300">
-              <p className="rustic-hand text-xl tracking-[0.2em] text-accent mb-2">{gp.category}</p>
-              <p className="text-xl font-serif text-ink">{gp.names}</p>
-            </div>
-          ))}
-        </div>
+    <Sheet className="pb-16 text-center flex flex-col items-center">
+      <DottedRule className="mb-12" />
+      <RusticHeading label="Padrinos" title={data.title} />
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-6 w-full">
+        {asArray(data.godparents).map((gp, i) => (
+          <div key={i} className="rr-reveal flex flex-col items-center gap-1">
+            <p className="rustic-caps !text-xs">{gp.category}</p>
+            <p className="text-xl">{gp.names}</p>
+          </div>
+        ))}
       </div>
-    </section>
+    </Sheet>
   );
 }
 
 export function QuoteSection({ data }) {
   return (
-    <section className="rustic-wood rustic-planks py-28 px-6 relative overflow-hidden">
-      <LeafSprig className="absolute left-0 top-6 w-48 opacity-70" />
-      <LeafSprig className="absolute right-0 bottom-6 w-48 opacity-70" flip />
-      <div className="relative max-w-3xl mx-auto text-center">
-        <blockquote className="rustic-script text-3xl md:text-5xl leading-snug text-[#f6ecd9] mb-8">
-          {data.quote}
-        </blockquote>
-        {data.author && (
-          <p className="rustic-hand text-2xl tracking-[0.25em] text-[#e2cfae]">— {data.author}</p>
-        )}
-      </div>
-    </section>
+    <Sheet className="pb-16 text-center flex flex-col items-center">
+      <DottedRule className="mb-12" />
+      <Sprig className="w-[70px] h-6 mb-6" />
+      <blockquote className="rr-reveal italic text-2xl md:text-3xl leading-snug max-w-xl">{data.quote}</blockquote>
+      {data.author && <p className="rr-reveal rustic-caps mt-6">{data.author}</p>}
+    </Sheet>
   );
 }
 
-function VenueCard({ tag, title, lines, image, mapsUrl, flip = false }) {
+// Venue details on a kraft gift tag that swings in as it enters the view.
+function VenueTag({ kind, title, lines, image, mapsUrl }) {
   return (
-    <div className="grid md:grid-cols-2 gap-8 items-center">
-      <div className={`rustic-wood p-3 rounded-md shadow-xl ${flip ? 'md:order-2' : ''}`}>
-        <div className="relative h-72 md:h-80 overflow-hidden rounded-sm bg-[#3a2818]">
-          {image && <img src={image} alt={tag} className="absolute inset-0 w-full h-full object-cover" />}
-        </div>
-      </div>
-      <div className="rustic-card p-10 md:p-12 text-left">
-        <CornerGreenery className="absolute top-0 right-0 w-20" flip />
-        <KraftTag>{tag}</KraftTag>
-        <h3 className="text-3xl md:text-4xl font-serif mt-5 mb-6 text-ink">{title}</h3>
-        <div className="space-y-2 mb-8">
+    <div className="rr-swing [filter:drop-shadow(0_10px_10px_rgba(60,35,15,0.35))]">
+      <div className="rustic-tag relative flex items-center gap-5 pl-14 pr-6 py-6">
+        <span
+          aria-hidden="true"
+          className="absolute left-5 top-1/2 -mt-[7px] w-3.5 h-3.5 rounded-full bg-[var(--kraft)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.35),0_0_0_3px_#cdb48c]"
+        />
+        <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+          <p className="rustic-caps !text-xs">{kind}</p>
+          <h3 className="text-2xl font-semibold leading-tight">{title}</h3>
           {lines.filter(Boolean).map((line, i) => (
-            <p key={i} className="flex items-start gap-3 text-sm text-[#5b4a38]">
-              <span className="mt-1.5 w-2 h-2 rounded-full bg-[#6f7f52] flex-shrink-0" />
+            <p key={i} className="italic">
               {line}
             </p>
           ))}
+          <MapsLink href={mapsUrl} />
         </div>
-        <RusticMapsLink href={mapsUrl} />
+        {image && (
+          <img src={image} alt={kind} className="hidden sm:block w-28 h-28 object-cover flex-none rounded-sm" />
+        )}
       </div>
     </div>
   );
@@ -239,159 +221,142 @@ function VenueCard({ tag, title, lines, image, mapsUrl, flip = false }) {
 
 export function CeremonySection({ data }) {
   return (
-    <section className="pt-24 pb-8 px-6 bg-base">
-      <div className="max-w-6xl mx-auto">
-        <VenueCard
-          tag="Ceremonia"
-          title={data.place}
-          lines={[`${data.date} · ${data.time}`, data.address]}
-          image={data.image}
-          mapsUrl={data.mapsUrl}
-        />
-      </div>
-    </section>
+    <Sheet className="pb-6 flex flex-col">
+      <DottedRule className="mb-12" />
+      <RusticHeading label="El gran día" title="Dónde y cuándo" />
+      <VenueTag
+        kind="Ceremonia"
+        title={data.place}
+        lines={[[data.date, data.time].filter(Boolean).join(' · '), data.address]}
+        image={data.image}
+        mapsUrl={data.mapsUrl}
+      />
+    </Sheet>
   );
 }
 
 export function ReceptionSection({ data }) {
   return (
-    <section className="py-8 px-6 bg-base">
-      <div className="max-w-6xl mx-auto">
-        <VenueCard
-          tag="Recepción"
-          title={data.venue}
-          lines={[`${data.date} · ${data.time}`, data.address, data.parking]}
-          image={data.image}
-          mapsUrl={data.mapsUrl}
-          flip
-        />
-      </div>
-    </section>
+    <Sheet className="pt-6 pb-16 flex flex-col">
+      <VenueTag
+        kind="Recepción"
+        title={data.venue}
+        lines={[[data.date, data.time].filter(Boolean).join(' · '), data.address, data.parking]}
+        image={data.image}
+        mapsUrl={data.mapsUrl}
+      />
+    </Sheet>
   );
 }
 
 export function PartySection({ data }) {
   const details = [
     ['Lugar', data.location],
-    ['DJ / Música', data.DJ],
+    ['Música', data.DJ],
     ['Horario', [data.startTime, data.endTime].filter(Boolean).join(' — ')],
-  ];
+  ].filter(([, value]) => value);
   return (
-    <section className="pt-8 pb-24 px-6 bg-base">
-      <div className="max-w-6xl mx-auto">
-        <div className="rustic-wood rounded-md p-10 md:p-14 relative overflow-hidden shadow-xl text-[#f6ecd9]">
-          <CornerGreenery className="absolute top-0 left-0 w-28" />
-          <div className="relative grid md:grid-cols-[1fr_auto] gap-10 items-center">
-            <div>
-              <KraftTag>Fiesta</KraftTag>
-              {data.title && <h3 className="rustic-script text-4xl md:text-5xl mt-5 mb-8">{data.title}</h3>}
-              <div className="grid sm:grid-cols-3 gap-6">
-                {details.map(([label, value]) => (
-                  <div key={label}>
-                    <p className="rustic-hand text-xl tracking-[0.2em] text-[#e2cfae]">{label}</p>
-                    <p className="text-sm text-[#f6ecd9]/85 leading-6">{value}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            {data.note && (
-              <div className="border-t md:border-t-0 md:border-l border-dashed border-[#e2cfae]/40 pt-6 md:pt-0 md:pl-12 md:max-w-[220px]">
-                <p className="text-[#f6ecd9]/70 italic text-sm leading-7">{data.note}</p>
-              </div>
-            )}
+    <Sheet className="pb-16 text-center flex flex-col items-center">
+      <DottedRule className="mb-12" />
+      <RusticHeading label="Fiesta" title={data.title} />
+      <div className="grid sm:grid-cols-3 gap-6 w-full">
+        {details.map(([label, value]) => (
+          <div key={label} className="rr-reveal flex flex-col items-center gap-1">
+            <p className="rustic-caps !text-xs">{label}</p>
+            <p className="text-xl">{value}</p>
           </div>
-        </div>
+        ))}
       </div>
-    </section>
+      {data.note && <p className="rr-reveal italic max-w-md mt-8">{data.note}</p>}
+    </Sheet>
   );
 }
 
 export function TimelineSection({ data }) {
   return (
-    <section className="py-24 px-6 bg-card">
-      <div className="max-w-3xl mx-auto">
-        <RusticHeading label="Itinerario" title={data.title} />
-        <div className="space-y-4">
-          {asArray(data.events).map((event, i) => (
-            <div key={i} className="rustic-card flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 px-8 py-6">
-              <div className="rustic-hand text-3xl text-accent sm:min-w-[100px]">{event.hour}</div>
-              <LeafSprig className="hidden sm:block w-10 h-6 flex-shrink-0" />
-              <div>
-                <div className="font-serif text-xl text-ink">{event.title}</div>
-                <div className="text-[#6b5a46] text-sm mt-0.5">{event.description}</div>
-              </div>
+    <Sheet className="pb-16 flex flex-col">
+      <DottedRule className="mb-12" />
+      <RusticHeading label="Itinerario" title={data.title} />
+      <div className="flex flex-col max-w-lg w-full mx-auto">
+        {asArray(data.events).map((event, i) => (
+          <div
+            key={i}
+            className="rr-reveal grid grid-cols-[6.25rem_minmax(0,1fr)] gap-3 sm:gap-4 py-4 border-t border-dotted border-[var(--rule)]"
+          >
+            <span className="text-xl sm:text-2xl tabular-nums whitespace-nowrap">{event.hour}</span>
+            <div>
+              <p className="text-xl font-semibold leading-snug">{event.title}</p>
+              {event.description && <p className="italic">{event.description}</p>}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </Sheet>
   );
 }
 
 export function DresscodeSection({ data }) {
+  const restrictions = asArray(data.restrictions);
   return (
-    <section className="py-24 px-6 bg-base">
-      <div className="max-w-5xl mx-auto">
-        <RusticHeading label="Dress Code" title={data.mode} />
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="rustic-card p-10">
-            <p className="rustic-hand text-2xl tracking-[0.2em] text-accent mb-6">Paleta de colores</p>
-            <div className="flex flex-wrap gap-5">
-              {asArray(data.colors).map((color, i) => (
-                <div key={i} className="flex flex-col items-center gap-2 w-20">
-                  <div
-                    className="w-14 h-14 rounded-full border-4 border-[#f3e9d8] shadow-md"
-                    style={{ backgroundColor: color.hex }}
-                  />
-                  <span className="text-xs text-center text-[#5b4a38]">{color.name}</span>
-                </div>
-              ))}
-            </div>
+    <Sheet className="pb-16 text-center flex flex-col items-center">
+      <DottedRule className="mb-12" />
+      <RusticHeading label="Código de vestimenta" title={data.mode} />
+      <div className="rr-reveal flex flex-wrap justify-center gap-5">
+        {asArray(data.colors).map((color, i) => (
+          <div key={i} className="flex flex-col items-center gap-2 w-20">
+            <span
+              className="w-11 h-11 rounded-full shadow-[0_0_0_1px_rgba(43,37,32,0.25)]"
+              style={{
+                background: `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.35), transparent 55%), ${color.hex}`,
+              }}
+            />
+            <span className="text-sm leading-tight">{color.name}</span>
           </div>
-          <div className="rustic-card p-10">
-            <p className="rustic-hand text-2xl tracking-[0.2em] text-accent mb-6">Por favor evitar</p>
-            <ul className="space-y-4">
-              {asArray(data.restrictions).map((r, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-[#5b4a38] leading-7">
-                  <span className="text-[#9a5b3c] mt-0.5">✕</span>
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        ))}
       </div>
-    </section>
+      {restrictions.length > 0 && (
+        <div className="rr-reveal mt-10 flex flex-col items-center gap-2">
+          <p className="rustic-caps !text-xs">Por favor evitar</p>
+          {restrictions.map((r, i) => (
+            <p key={i} className="italic">
+              {r}
+            </p>
+          ))}
+        </div>
+      )}
+    </Sheet>
   );
 }
 
 export function FooterSection({ data }) {
   return (
-    <footer className="rustic-wood rustic-planks py-24 px-6 text-center relative overflow-hidden text-[#f6ecd9]">
-      <CornerGreenery className="absolute top-0 left-0 w-36 opacity-90" />
-      <CornerGreenery className="absolute top-0 right-0 w-36 opacity-90" flip />
-      <div className="relative">
-        {data.thankYouMessage && (
-          <p className="rustic-hand text-2xl tracking-[0.3em] text-[#e2cfae] mb-6">{data.thankYouMessage}</p>
-        )}
-        <h2 className="rustic-script text-6xl md:text-8xl leading-tight mb-2">{data.coupleNames}</h2>
-        <TwineDivider />
-        {data.hashtag && <p className="text-sm text-[#e2cfae] mb-10 tracking-[0.3em]">{data.hashtag}</p>}
-        <div className="flex items-center justify-center gap-8 flex-wrap">
-          {asArray(data.socialLinks).map((link, i) => (
-            <a
-              key={i}
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              className="rustic-hand text-xl tracking-[0.2em] text-[#f6ecd9]/80 hover:text-accent transition-colors duration-300"
-            >
-              {link.platform}
-            </a>
-          ))}
-        </div>
-        <p className="mt-14 rustic-hand text-lg tracking-[0.3em] text-[#e2cfae]/70">Hecho con amor · {data.year}</p>
+    <>
+      {/* Last slice of the sheet: closes the paper with the bottom corners. */}
+      <div aria-hidden="true" className="rustic-sheet h-40">
+        <EucalyptusCorner corner="bottom-right" className="bottom-0 right-0 w-[210px] h-[210px]" />
+        <EucalyptusCorner corner="bottom-left" className="bottom-0 left-0 w-[120px] h-[120px]" />
       </div>
-    </footer>
+      <footer className="rr-reveal px-6 pt-14 pb-24 text-center text-[#f3e6d0] flex flex-col items-center gap-2">
+        {data.thankYouMessage && <p className="rustic-caps">{data.thankYouMessage}</p>}
+        <h2 className="rustic-script text-5xl md:text-7xl leading-tight">{data.coupleNames}</h2>
+        {data.hashtag && <p className="rustic-caps !tracking-[0.24em] text-[#e2cfae]">{data.hashtag}</p>}
+        {asArray(data.socialLinks).length > 0 && (
+          <div className="flex items-center justify-center gap-6 flex-wrap mt-6">
+            {asArray(data.socialLinks).map((link, i) => (
+              <a
+                key={i}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="rustic-caps inline-flex items-center min-h-[44px] text-[#f3e6d0] hover:text-white transition-colors"
+              >
+                {link.platform}
+              </a>
+            ))}
+          </div>
+        )}
+        {data.year && <p className="mt-10 text-sm italic text-[#e2cfae]">Hecho con amor · {data.year}</p>}
+      </footer>
+    </>
   );
 }
