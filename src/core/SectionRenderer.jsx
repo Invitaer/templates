@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 // Sent by the dashboard editor ("Ver" link) to scroll its preview iframe.
 // Must match `user_dashboard/src/lib/invitation.ts`.
-const SHOW_SECTION_MESSAGE = 'invitae:show-section';
+export const SHOW_SECTION_MESSAGE = 'invitae:show-section';
 
 // `section-{type}-{n}`: n counts the earlier sections of the same type in
 // order, hidden ones included, so it matches the dashboard's numbering.
