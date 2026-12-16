@@ -4,7 +4,7 @@ import { themeToCssVars } from './theme.js';
 import { useInvitation } from './useInvitation.js';
 import { usePreviewDraft } from './usePreviewDraft.js';
 import { LoadingScreen, NotFoundScreen } from './screens.jsx';
-import { designRegistry } from '../designs/registry.js';
+import { resolveDesign } from '../designs/registry.js';
 
 export default function InvitationPage() {
   const { slug, guestId, previewGuestName } = useMemo(() => parseInvitationUrl(), []);
@@ -28,8 +28,7 @@ export default function InvitationPage() {
   if (!draft && isPending) return <LoadingScreen />;
   if (!invitation || (!draft && isError)) return <NotFoundScreen />;
 
-  const eventType = invitation.metadata?.eventType;
-  const Design = Object.hasOwn(designRegistry, eventType) ? designRegistry[eventType] : null;
+  const Design = resolveDesign(invitation.metadata?.eventType, invitation.metadata?.design);
   if (!Design) return <NotFoundScreen />;
 
   return (

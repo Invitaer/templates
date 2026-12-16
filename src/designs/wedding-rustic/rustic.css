@@ -1,0 +1,84 @@
+/* Rustic wedding design: wood, kraft paper and greenery.
+   Loaded only with this design's chunk; every rule is scoped to .design-rustic
+   so the other designs are untouched. Theme colours stay the source: kraft
+   tones are mixed into --bg-base / --bg-card instead of replacing them. */
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Parisienne&display=swap');
+
+.design-rustic {
+  --kraft: color-mix(in srgb, #c9a47a 42%, var(--bg-base));
+  --kraft-card: color-mix(in srgb, #d6b98f 38%, var(--bg-card));
+  --kraft-tag: #c9a378;
+  --wood: #5e4029;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.26 0 0 0 0 0.16 0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='180'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.32' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.09 0 0 0 0 0.04 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-color: var(--kraft);
+  background-image: var(--paper-grain);
+}
+
+/* Shared sections reused by this design pick up the kraft paper look. */
+.design-rustic .bg-base {
+  background-color: var(--kraft);
+  background-image: var(--paper-grain);
+}
+
+.design-rustic .bg-card {
+  background-color: var(--kraft-card);
+  background-image: var(--paper-grain);
+}
+
+/* Wood: stretched-noise grain. Large surfaces add plank seams every 96px;
+   small pieces (tiles, buttons) skip them so no seam cuts their content. */
+.design-rustic .rustic-wood,
+.design-rustic #rsvp {
+  background-color: var(--wood);
+  background-image:
+    var(--wood-grain),
+    linear-gradient(180deg, rgba(255, 220, 170, 0.08), rgba(0, 0, 0, 0.18));
+  background-size: 600px 180px, auto;
+}
+
+.design-rustic .rustic-planks,
+.design-rustic #rsvp {
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 94px, rgba(20, 10, 4, 0.45) 94px 96px),
+    var(--wood-grain),
+    linear-gradient(180deg, rgba(255, 220, 170, 0.08), rgba(0, 0, 0, 0.18));
+  background-size: auto, 600px 180px, auto;
+}
+
+.design-rustic .rustic-hand {
+  font-family: 'Amatic SC', 'Cormorant Garamond', cursive;
+  font-weight: 700;
+}
+
+.design-rustic .rustic-script {
+  font-family: 'Parisienne', 'Cormorant Garamond', cursive;
+  font-weight: 400;
+}
+
+/* Kraft paper card with a stitched (dashed) inner border. */
+.design-rustic .rustic-card {
+  position: relative;
+  background-color: var(--kraft-card);
+  background-image: var(--paper-grain);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 10px 24px -14px rgba(60, 38, 18, 0.55);
+}
+
+.design-rustic .rustic-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(122, 92, 60, 0.45);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Gift-tag silhouette: pointed left edge, punched hole drawn by the markup. */
+.design-rustic .rustic-tag {
+  background-color: var(--kraft-tag);
+  background-image: var(--paper-grain);
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+}

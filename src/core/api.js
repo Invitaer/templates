@@ -1,5 +1,9 @@
 // API client for the public invitation endpoints. No auth, no caching.
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '');
+// Without VITE_API_URL, the API port on the host this page was opened from:
+// `localhost` would point at the guest's own device when opened by LAN IP.
+const API_BASE = (
+  import.meta.env.VITE_API_URL || `${window.location.protocol}//${window.location.hostname}:3000`
+).replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(status) {
