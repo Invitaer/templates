@@ -6,6 +6,7 @@ import { lazy } from 'react';
 export const designRegistry = {
   wedding: {
     classic: lazy(() => import('./wedding/index.jsx')),
+    rustic: lazy(() => import('./wedding-rustic/index.jsx')),
   },
   xv_birth: {
     classic: lazy(() => import('./xv/index.jsx')),
