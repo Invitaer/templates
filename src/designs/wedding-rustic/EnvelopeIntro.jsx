@@ -147,7 +147,7 @@ export default function EnvelopeIntro({ hero, guest, onOpened }) {
         />
       </div>
 
-      <p className="rr-intro-label rustic-caps text-center text-[#f3e6d0]">Clic en el nudo para Abrir</p>
+      <p className="rr-intro-label rustic-caps text-center text-[#3d2a1a]">Clic en el nudo para Abrir</p>
     </section>
   );
 }
